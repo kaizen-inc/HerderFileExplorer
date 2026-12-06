@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, stable]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: git config --global user.name CI && git config --global user.email ci@example.com
+      - run: node --test
+      - name: Check shell syntax
+        run: bash -n install.sh
+        shell: bash
+      - name: Package and verify installation
+        run: python scripts/package.py
