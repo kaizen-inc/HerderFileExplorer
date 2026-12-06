@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Explorer",
+  "focusable": true,
+  "overlay": { "width": 1, "height": 1 },
+  "palette": [
+    { "title": "File Explorer: Show or hide", "command": "mod.open", "args": { "name": "file-explorer" }, "words": "files tree git explorer sidebar panel" },
+    { "title": "File Explorer: Reveal the focused terminal's folder", "command": "file-explorer.reveal", "words": "files locate find" },
+    { "title": "File Explorer: Go to file", "command": "file-explorer.search", "words": "files find open quick" },
+    { "title": "File Explorer: Search text in files", "command": "file-explorer.grep", "words": "files find grep text" },
+    { "title": "File Explorer: Show changes", "command": "file-explorer.changes", "words": "git status diff modified" }
+  ]
+}
